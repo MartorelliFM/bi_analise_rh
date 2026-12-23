@@ -1,0 +1,59 @@
+// =========================================================================
+// Projeto: bi_analise_rh
+// Tabela: Medidas
+// Descrição: Medidas DAX para indicadores de RH (headcount, gênero,
+//            salário, experiência e elegibilidade para promoção)
+// =========================================================================
+
+// --- Headcount e Demografia ---
+
+total_funcionario = 
+COUNTROWS(rh_datase)
+
+total_masculino = 
+CALCULATE(
+    [total_funcionario],
+    rh_datase[Genero] = "Masculino"
+)
+
+total_feminino = 
+CALCULATE(
+    [total_funcionario],
+    rh_datase[Genero] = "Feminino"
+)
+
+%_masculino = 
+DIVIDE([total_masculino], [total_funcionario], 0)
+
+%_feminino = 
+DIVIDE([total_feminino], [total_funcionario], 0)
+
+
+// --- Remuneração e Experiência ---
+
+salario_medio = 
+AVERAGE(rh_datase[Salario_Mensal])
+
+media_experiencia = 
+AVERAGE(rh_datase[Anos_Experiencia])
+
+
+// --- Elegibilidade para Promoção ---
+
+total_promover = 
+CALCULATE(
+    [total_funcionario],
+    rh_datase[status_promocao] = "Considerar Promoção"
+)
+
+total_nao_promover = 
+CALCULATE(
+    [total_funcionario],
+    rh_datase[status_promocao] = "Não Considerar Promoção"
+)
+
+%_promover = 
+DIVIDE([total_promover], [total_funcionario], 0)
+
+%_nao_promover = 
+DIVIDE([total_nao_promover], [total_funcionario], 0)
